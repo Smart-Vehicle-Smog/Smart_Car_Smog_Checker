@@ -40,3 +40,46 @@ if ($action === 'save') {
     echo json_encode(['success' => true]);
     exit();
 }
+
+// ---------- GET HISTORY (last 20) ----------
+if ($action === 'history') {
+    $db   = getDB();
+    $stmt = $db->prepare(
+        "SELECT value, DATE_FORMAT(recorded_at, '%H:%i:%s') AS time
+         FROM smog_readings WHERE user_id = ?
+         ORDER BY recorded_at DESC LIMIT 20"
+    );
+    $stmt->bind_param('i', $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $rows   = [];
+    while ($row = $result->fetch_assoc()) {
+        $rows[] = $row;
+    }
+    $stmt->close();
+    $db->close();
+    echo json_encode(['success' => true, 'data' => $rows]);
+    exit();
+}
+
+// ---------- GET ALERTS ----------
+if ($action === 'alerts') {
+    $db   = getDB();
+    $stmt = $db->prepare(
+        "SELECT smog_value AS value, message,
+                DATE_FORMAT(triggered_at, '%H:%i:%s') AS time
+         FROM alerts WHERE user_id = ?
+         ORDER BY triggered_at DESC LIMIT 50"
+    );
+    $stmt->bind_param('i', $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $rows   = [];
+    while ($row = $result->fetch_assoc()) {
+        $rows[] = $row;
+    }
+    $stmt->close();
+    $db->close();
+    echo json_encode(['success' => true, 'data' => $rows]);
+    exit();
+}
