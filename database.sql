@@ -28,3 +28,7 @@ CREATE TABLE IF NOT EXISTS alerts (
     triggered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- Demo user (password: admin123)
+INSERT INTO users (username, password) VALUES
+('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
