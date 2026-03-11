@@ -45,3 +45,4 @@ if ($action === 'login') {
     }
     exit();
 }
+
