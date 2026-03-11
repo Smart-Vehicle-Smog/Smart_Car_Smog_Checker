@@ -83,3 +83,40 @@ if ($action === 'alerts') {
     echo json_encode(['success' => true, 'data' => $rows]);
     exit();
 }
+
+// ---------- STATS ----------
+if ($action === 'stats') {
+    $db   = getDB();
+    $stmt = $db->prepare(
+        "SELECT
+            ROUND(AVG(value),1) AS avg_smog,
+            ROUND(MAX(value),1) AS max_smog,
+            COUNT(*) AS total_readings
+         FROM smog_readings WHERE user_id = ?"
+    );
+    $stmt->bind_param('i', $user_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $stats  = $result->fetch_assoc();
+
+    $astmt = $db->prepare("SELECT COUNT(*) AS alert_count FROM alerts WHERE user_id = ?");
+    $astmt->bind_param('i', $user_id);
+    $astmt->execute();
+    $aresult = $astmt->get_result();
+    $arow    = $aresult->fetch_assoc();
+
+    $astmt->close();
+    $stmt->close();
+    $db->close();
+
+    echo json_encode([
+        'success'        => true,
+        'avg_smog'       => $stats['avg_smog']       ?? 0,
+        'max_smog'       => $stats['max_smog']       ?? 0,
+        'total_readings' => $stats['total_readings'] ?? 0,
+        'alert_count'    => $arow['alert_count']     ?? 0,
+    ]);
+    exit();
+}
+
+echo json_encode(['success' => false, 'message' => 'Unknown action.']);
