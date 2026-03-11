@@ -10,3 +10,44 @@ body {
     background: #0f1115;
     color: #fff;
 }
+
+/* ===========================
+   AUTH PAGE
+=========================== */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1c1e26, #111217);
+}
+
+.auth-card {
+    background: #1f2128;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    width: 90%;
+    max-width: 340px;
+}
+
+.auth-card h1 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    color: #4e9af1;
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #2b2d36;
+    background: #2b2d36;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.auth-card input::placeholder { color: #aaa; }
