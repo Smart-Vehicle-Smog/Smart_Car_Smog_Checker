@@ -92,3 +92,45 @@ body {
     display: flex;
     min-height: 100vh;
 }
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: linear-gradient(180deg, #1a1b1f, #0f1115);
+    padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.04);
+}
+
+.sidebar h2 {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    color: #4e9af1;
+    line-height: 1.4;
+}
+
+.sidebar ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+
+.sidebar ul li {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2a2b30, #0f1115);
+    border: 1px solid rgba(255,255,255,0.05);
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: all .25s ease;
+}
+
+.sidebar ul li:hover {
+    background: linear-gradient(135deg, #3a3b40, #14161b);
+    transform: translateX(4px);
+}
+
+.sidebar ul li.active {
+    background: linear-gradient(135deg, #44464c, #1a1c22);
+    box-shadow: 0 0 0 1px rgba(78,154,241,0.25) inset;
+    color: #4e9af1;
+}
