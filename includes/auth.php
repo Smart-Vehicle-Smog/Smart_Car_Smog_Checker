@@ -10,3 +10,10 @@ function requireLogin() {
         exit();
     }
 }
+
+function getCurrentUser() {
+    return [
+        'id'       => $_SESSION['user_id']   ?? null,
+        'username' => $_SESSION['username']  ?? null,
+    ];
+}
