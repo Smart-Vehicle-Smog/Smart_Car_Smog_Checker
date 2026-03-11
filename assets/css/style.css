@@ -227,3 +227,194 @@ body {
 }
 
 .history-panel ul li:hover { background: rgba(78,154,241,0.1); }
+
+/* ===========================
+   SECTION STYLES
+=========================== */
+.section { display: block; }
+
+.back-btn {
+    background: linear-gradient(135deg, #2a2b30, #0f1115);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: all .25s ease;
+    font-size: 0.9rem;
+}
+.back-btn:hover {
+    background: linear-gradient(135deg, #3a3b40, #14161b);
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   LIVE MONITORING
+=========================== */
+#live {
+    background: linear-gradient(135deg, rgba(31,33,40,0.95), rgba(18,20,26,0.95));
+    border-radius: 18px;
+    padding: 2rem;
+    max-width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+#live h2 { margin-bottom: 1rem; font-size: 1.8rem; font-weight: 600; }
+
+#live > p {
+    background: rgba(255,255,255,0.04);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+#smog-intensity {
+    margin-top: 1.5rem;
+    height: 28px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+}
+
+#smog-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 14px;
+    transition: width 0.6s ease, background 0.4s ease;
+}
+
+/* ===========================
+   POLLUTION LEVELS
+=========================== */
+#pollution {
+    background: linear-gradient(135deg, rgba(31,33,40,0.95), rgba(18,20,26,0.95));
+    border-radius: 18px;
+    padding: 2rem;
+    max-width: 520px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+#pollution h2 { margin-bottom: 1.5rem; font-size: 1.8rem; font-weight: 600; }
+
+#pollution p {
+    background: rgba(255,255,255,0.04);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+#pollution span { font-weight: bold; color: #4e9af1; }
+
+/* ===========================
+   ALERTS
+=========================== */
+#alerts-content p {
+    background: rgba(231,76,60,0.1);
+    border: 1px solid rgba(231,76,60,0.25);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+/* ===========================
+   SETTINGS
+=========================== */
+#settings p  { margin-bottom: 1rem; font-size: 1rem; }
+#settings strong { color: #4e9af1; }
+
+#settings button {
+    background: linear-gradient(135deg, #2a2b30, #0f1115);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+#settings button:hover {
+    background: linear-gradient(135deg, #c0392b, #7b241c);
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+.main-content::-webkit-scrollbar { width: 8px; }
+.main-content::-webkit-scrollbar-thumb { background: #0b2b50; border-radius: 4px; }
+.history-panel::-webkit-scrollbar { width: 5px; }
+.history-panel::-webkit-scrollbar-thumb { background: #2b2d36; border-radius: 3px; }
+
+/* ===========================
+   RESPONSIVE – TABLET
+=========================== */
+@media (max-width: 1024px) {
+    .dashboard-summary { flex-direction: column; gap: 1rem; }
+    .metric-card       { flex: 1 1 100%; }
+    .chart-panel,
+    .history-panel     { flex: 1 1 100%; max-width: 100%; }
+}
+
+/* ===========================
+   RESPONSIVE – MOBILE
+=========================== */
+@media (max-width: 768px) {
+    .dashboard-page { flex-direction: column; }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+
+    .sidebar ul {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .sidebar ul li {
+        flex: 0 0 auto;
+        margin-bottom: 0;
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 0.82rem;
+        border-radius: 10px;
+    }
+
+    .sidebar ul li:hover { transform: none; }
+
+    .main-content { padding: 1rem; }
+
+    .dashboard-content { flex-direction: column; }
+
+    #pollution { max-width: 100%; padding: 1.5rem; }
+    #pollution h2 { font-size: 1.5rem; }
+    #pollution p  { font-size: 1rem; }
+
+    #live { padding: 1.5rem; }
+    #live h2 { font-size: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+    .auth-card h1   { font-size: 1.2rem; }
+    .back-btn       { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+    .metric-value   { font-size: 1.1rem; }
+}
